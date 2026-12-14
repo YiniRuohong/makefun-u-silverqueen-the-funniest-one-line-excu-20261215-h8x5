@@ -1,0 +1,14 @@
+{
+  "name": "makefun-u-silverqueen-the-funniest-one-line-excu-20261214-b3dt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Writes one funny, believable one-line excuse for being late.",
+  "scripts": {
+    "start": "node main.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
