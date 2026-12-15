@@ -1,20 +1,17 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { SENTENCE as sentence } from "./sentence.ts";
+import { validateSentence } from "./validate.ts";
 
-if (
-  sentence.length < 1 ||
-  sentence.length > 199 ||
-  sentence !== sentence.trimEnd()
-) {
-  throw new Error(
-    `Excuse must be 1-199 characters with no trailing whitespace, got ${sentence.length}.`,
-  );
+const text = validateSentence(sentence);
+
+function resolveOutputPath(): string {
+  return process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt";
 }
 
-const output = process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt";
+const output = resolveOutputPath();
 
 mkdirSync(dirname(output), { recursive: true });
-writeFileSync(output, `${sentence}\n`, "utf8");
+writeFileSync(output, `${text}\n`, "utf8");
 
-console.log(sentence.length);
+console.log(text.length);
