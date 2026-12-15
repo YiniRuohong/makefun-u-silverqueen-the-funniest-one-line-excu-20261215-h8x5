@@ -1,2 +1,2 @@
 export const SENTENCE =
-  "Sorry I'm late. I left on time, then spent ten minutes searching for the glasses sitting on my face.";
+  "Sorry I'm late - I sat on the edge of the bed for 'two minutes' and the whole morning happened without me.";
